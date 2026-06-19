@@ -1,0 +1,1 @@
+print([hex(num) for num in state])
