@@ -33,9 +33,9 @@ def quarter_round(x,y,z,w,state):
 
 
 print("Before:")
-print(hex(state[2]),hex(state[7]),hex(state[8]),hex(state[13]))
+print([hex(num) for num in state])
 
 quarter_round(2,7,8,13,state)
 
 print("After:")
-print(hex(state[2]),hex(state[7]),hex(state[8]),hex(state[13]))
+print([hex(num) for num in state])
