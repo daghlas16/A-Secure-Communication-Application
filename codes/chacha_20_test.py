@@ -1,15 +1,12 @@
-from cahcha_20 import circular_shift_left,quarter_round
-state = [
-    0x879531e0 ,0xc5ecf37d ,0x516461b1 ,0xc9a62f8a ,
-    0x44c20ef3 ,0x3390af7f ,0xd9fc690b ,0x2a5f714c ,
-    0x53372767 ,0xb00a5631 ,0x974c541a ,0x359e9963 ,
-    0x5c971061 ,0x3d631689 ,0x2098d9d6 ,0x91dbd320
-]
+from chacha_20 import circular_shift_left,quarter_round,chacha_20_block
 
-print("Before:")
-print([hex(num) for num in state])
+key = bytes.fromhex('000102030405060708090a0b0c0d0e0f'
+                    '101112131415161718191a1b1c1d1e1f')
 
-quarter_round(state,2,7,8,13)
+counter = 1
 
-print("After:")
+nonce = bytes.fromhex('000000090000004a00000000')
+
+state = chacha_20_block(key,counter,nonce)
+
 print([hex(num) for num in state])
