@@ -9,7 +9,7 @@ state = [
 print("Before:")
 print([hex(num) for num in state])
 
-quarter_round(2,7,8,13,state)
+quarter_round(state,2,7,8,13)
 
 print("After:")
 print([hex(num) for num in state])
