@@ -1,5 +1,6 @@
 from hmac import hmac
 from hkdf import hkdf_extract
+from hmac_sha256 import hmac_sha256
 
 def test_milestone():
     # RFC 4231 Test Case 1
