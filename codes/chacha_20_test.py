@@ -5,7 +5,7 @@ key = bytes.fromhex('000102030405060708090a0b0c0d0e0f'
 
 counter = 1
 
-nonce = bytes.fromhex('000000090000004a00000000')
+nonce = bytes.fromhex('000000000000004a00000000')
 
 plaintext = b"Ladies and Gentlemen of the class of '99: If I could offer you only one tip for the future, sunscreen would be it."
 
