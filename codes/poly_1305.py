@@ -1,3 +1,4 @@
+from chacha_20 import chacha_20_block
 from math import ceil
 def poly_1305_mac(key,message):
     r = int.from_bytes(key[0:16],'little')
@@ -13,3 +14,11 @@ def poly_1305_mac(key,message):
 
     acc = (acc+s) % (2**128)
     return acc.to_bytes(16,'little')
+
+
+def poly_1305_key_gen(key,nonce):
+    counter = 0
+    block = chacha_20_block(key,counter,nonce)
+    return block[0:32]
+
+
