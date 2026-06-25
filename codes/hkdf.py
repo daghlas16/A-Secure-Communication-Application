@@ -1,4 +1,5 @@
 from hmac import hmac
+from hmac_sha256 import hmac_sha256
 
 def hkdf_extract(salt: bytes, ikm: bytes) -> bytes:
     if not salt:
