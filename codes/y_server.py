@@ -3,11 +3,11 @@ from y_handshake import perform_handshake_server
 from y_aead import chacha_20_aead_encrypt,chacha_20_aead_decrypt
 from y_utiles import xor_nonce,build_packet,parse_packet,recv_exact
 
-pre_shared_key = b'yamen_hamza'
+pre_shared_key = b'yamen_hamza_secure_psk_32bytes!!'
 
 server = socket.socket(socket.AF_INET,socket.SOCK_STREAM)
-server.setsockopt(socket.SO_SOKET,socket.SO_REUSEADDR,1)
-server.bind(('localhost,6666'))
+server.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+server.bind(('localhost',6666))
 server.listen(1)
 print("Server Listening On Port 6666...")
 
@@ -38,7 +38,7 @@ while True:
     recv_seq = seq_recv
 
     plaintext = chacha_20_aead_decrypt(aad=aad,key=client_key,
-                                       nonce=xor_nonce(recv_seq,seq_recv),ciphertext=ciphertext,tag=tag)
+                                       nonce=xor_nonce(recv_nonce,seq_recv),ciphertext=ciphertext,tag=tag)
 
     if(plaintext is None):
         print("Tampered Message")
@@ -49,7 +49,7 @@ while True:
     if(replay==b'quit'):
         break
 
-    aad_send = b'v1',b'server' + send_seq.to_bytes(8,'little')
+    aad_send = b'v1' + b'server' + send_seq.to_bytes(8,'little')
     (ciphertext_out,tag_out) = chacha_20_aead_encrypt(aad=aad_send,key=server_key,
                                                       nonce=xor_nonce(send_nonce,send_seq),plaintext=replay) 
 
