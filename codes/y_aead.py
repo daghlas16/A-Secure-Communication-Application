@@ -5,8 +5,7 @@ def pad(x):
         return b''
     else: return b'\x00' * (16 - (len(x)%16))
 
-def chacha_20_aead_encrypt(aad,key,iv,constant,plaintext):
-    nonce = constant + iv
+def chacha_20_aead_encrypt(aad,key,nonce,plaintext):
     otk = poly_1305_key_gen(key,nonce)
     ciphertext = chacha_20_encrypt(key,1,nonce,plaintext)
     mac_data = aad + pad(aad)
