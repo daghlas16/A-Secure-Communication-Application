@@ -15,7 +15,7 @@ print("Server Listening On Port 6666...")
 print(f"Client Connected from {addr}")
 
 try:
-    (client_key,server_key,recv_nonce,send_nonce) = perform_handshake_server()
+    (client_key,server_key,recv_nonce,send_nonce) = perform_handshake_server(conn,pre_shared_key)
     print("HandShake Completed")
 except Exception as e:
     print(f"HandShake Failed: {e}")
